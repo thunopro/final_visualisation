@@ -296,7 +296,7 @@ main/
 - Biên dịch bằng **Tectonic** (XeLaTeX): `tectonic main.tex`, `tectonic slides.tex`.
 - Font: Liberation Serif cho bài báo, **Lato** cho slide.
 - Môi trường: Python 3.14, pandas 2.3, pyarrow, numpy, matplotlib, scipy.
-- Code nằm trên GitHub (repo private `thunopro/final_vis`). Dữ liệu gốc không đưa lên repo.
+- Code nằm trên GitHub (repo private `thunopro/final_visualisation`). Dữ liệu gốc không đưa lên repo.
 
 ---
 

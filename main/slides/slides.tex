@@ -62,7 +62,7 @@
 {\large\color{slate} #3}
 \end{frame}}}
 
-\newcommand{\tile}[2]{\begin{tikzpicture}\node[fill=tint,rounded corners=3pt,minimum width=2.6cm,minimum height=1.4cm,align=center,inner sep=4pt]{{\fontsize{17}{19}\selectfont\bfseries #1}\\[2pt]{\small\color{slate}#2}};\end{tikzpicture}}
+\newcommand{\tile}[2]{\begin{tikzpicture}\node[fill=tint,rounded corners=3pt,minimum width=2.6cm,minimum height=1.05cm,align=center,inner sep=3pt]{{\fontsize{15}{17}\selectfont\bfseries #1}\\[2pt]{\small\color{slate}#2}};\end{tikzpicture}}
 \begin{document}
 
 % ================================================================ opening
@@ -101,50 +101,52 @@
 % ================================================================ data
 \renewcommand{\rqtag}{\textbf{The data}}
 \begin{frame}{Our data: one row for every paper on arXiv}
-\vspace{0.4cm}
+\vspace{0.05cm}
 \centering
-\tile{3.2 million}{papers (rows)}\hfill
+\tile{3.2 million}{rows (papers)}\hfill
 \tile{14}{columns}\hfill
 \tile{1991 -- 2026}{all years}\hfill
-\tile{CC0}{open licence, Cornell}\\[0.55cm]
-\renewcommand{\arraystretch}{1.35}
-\begin{tabular}{@{}l l l l c@{}}
-\textbf{Column} & \textbf{Type} & \textbf{Example: paper 2511.14688} & \textbf{Becomes} & \\
-\midrule
-versions        & date & first version 18 Nov 2025          & month          & \textcolor{cblue}{\bfseries RQ1}\\
-categories      & text & cs.CL cs.AI                         & field, AI topic & \textcolor{cblue}{\bfseries RQ2}\\
-title, abstract & text & \dots\ NLP using \textbf{LLMs}      & mentions LLMs  & \textcolor{cblue}{\bfseries RQ2}\\
-authors         & list & Gladstone, Fang, Stewart            & team size      & \textcolor{cblue}{\bfseries RQ3}\\
+\tile{CC0}{open licence, Cornell}\\[0.3cm]
+{\bfseries One row of the dataset}\\[0.05cm]
+{\footnotesize\renewcommand{\arraystretch}{1.05}\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}>{\color{slate}\ttfamily\scriptsize}l >{\raggedright\arraybackslash}p{4.7cm} @{\hspace{0.35cm}} >{\color{slate}\ttfamily\scriptsize}l >{\raggedright\arraybackslash}p{4.6cm}@{}}
+\toprule
+id          & 2511.14688 & report-no & \textcolor{slate}{(empty)}\\
+submitter   & Spencer Stewart & categories & cs.CL cs.AI\\
+authors     & C. Gladstone, Z. Fang, S. D. Stewart & license & CC BY 4.0\\
+title       & Ground Truth Generation for Multilingual Historical NLP using LLMs & abstract & Historical and low-resource NLP remains challenging \dots\\
+comments    & 13 pages, 5 tables, 1 figure & versions & v1: 18 Nov 2025 17:25 GMT\\
+journal-ref & CHR2025 & update\_date & 2025-11-19\\
+doi         & 10.63744/UWoDSxRk90Vn & authors\_parsed & [[Gladstone, Clovis], \dots]\\
 \bottomrule
-\end{tabular}
+\end{tabular}}
 \end{frame}
 
 \begin{frame}{After cleaning, we keep two million papers}
 \vspace{0.9cm}
 \centering
 \begin{tikzpicture}
-\node[align=center] (a) at (0,0) {{\fontsize{30}{32}\selectfont\bfseries\color{slate}3.2 million}\\[4pt]{\large\color{slate}papers in the archive}};
-\node[align=center] (b) at (9.0,0) {{\fontsize{30}{32}\selectfont\bfseries\color{cblue}2.0 million}\\[4pt]{\large papers we study}};
+\node[align=center] (a) at (0,0) {{\fontsize{30}{32}\selectfont\bfseries\color{slate}3.2 million}\\[4pt]{\large\color{slate}papers, 1991 -- 2026}};
+\node[align=center] (b) at (9.1,0) {{\fontsize{30}{32}\selectfont\bfseries\color{cblue}2.0 million}\\[4pt]{\large\bfseries Dec 2016 -- Sep 2026}};
 \draw[-{Stealth[length=8pt]},line width=1.6pt,slate] ([xshift=0.3cm]a.east) -- ([xshift=-0.3cm]b.west)
-  node[midway,above=3pt,align=left,font=\normalsize,text=ink] {remove copies and\\ withdrawn papers}
-  node[midway,below=3pt,align=left,font=\normalsize,text=ink] {keep Dec 2016 --\\ Sep 2026};
+  node[midway,above=3pt,align=center,font=\small,text=ink] {remove copies and\\ withdrawn papers};
 \end{tikzpicture}\\[1.2cm]
-{\large Our yearly counts match arXiv's official figures almost exactly.}
+{\large Our papers per year match the numbers arXiv publishes.}
 \end{frame}
 
 % ================================================================ exploring
 \renewcommand{\rqtag}{\textbf{Exploring the data}}
-\begin{frame}{Papers follow a yearly cycle, and a few have huge author lists}
+\begin{frame}{Before comparing, two things in the data matter}
 \vspace{0.2cm}
 \begin{columns}[T]
 \column{0.49\textwidth}\centering
 {\large\bfseries January is quiet, October is busy}\\[0.15cm]
 \includegraphics[height=3.6cm,width=\linewidth,keepaspectratio]{E2_seasonality.png}\\[0.15cm]
-{\large So we compare whole 36-month windows.}
+{\large $\rightarrow$ \textbf{Method:} we compare whole 36-month windows.}
 \column{0.49\textwidth}\centering
-{\large\bfseries A few papers have 1,000+ authors}\\[0.15cm]
+{\large\bfseries Team sizes vary from 1 to 3,000+}\\[0.15cm]
 \includegraphics[height=3.6cm,width=\linewidth,keepaspectratio]{E4a_authors.png}\\[0.15cm]
-{\large So we count shares, not averages.}
+{\large $\rightarrow$ \textbf{RQ3:} we count these four team sizes.}
 \end{columns}
 \end{frame}
 

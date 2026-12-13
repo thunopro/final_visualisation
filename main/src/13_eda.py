@@ -103,11 +103,18 @@ save(fig, "E3_composition.png")
 
 # E4: distributions of authors and abstract length
 fig, (a1, a2) = plt.subplots(1, 2, figsize=(10, 3.8))
-bins = np.arange(0.5, 31.5, 1)
-a1.hist(d.n_authors.clip(upper=30), bins=bins, color=BLUE, edgecolor="white", linewidth=0.5)
-q1, md, q3 = d.n_authors.quantile([.25, .5, .75])
-a1.axvline(md, color=INK, lw=1, ls="--"); a1.text(8, a1.get_ylim()[1] * 0.8, f"largest paper:\n{d.n_authors.max():,} authors", fontsize=10.8, color=INK)
-a1.set_xlabel("Authors per paper (30+ grouped at 30)"); a1.set_ylabel("Papers")
+bins = np.arange(0.5, 21.5, 1)
+# colour the bars by the team-size groups used in RQ3 (same colours as Q3a)
+na = d.n_authors.clip(upper=20)
+GRP = [("1", 1, 1, "#e5dbff"), ("2-3", 2, 3, "#b197fc"), ("4-9", 4, 9, "#7048e8"), ("10+", 10, 20, "#3b1f8f")]
+for lab, lo, hi, c in GRP:
+    a1.hist(na[(na >= lo) & (na <= hi)], bins=bins, color=c, edgecolor="white", linewidth=0.5)
+top = a1.get_ylim()[1] * 1.3; a1.set_ylim(0, top); a1.set_xlim(-1, 21.5)
+for (lab, lo, hi, c), x_ in zip(GRP, [0.4, 3.0, 6.5, 15]):
+    sh = ((d.n_authors >= lo) & (d.n_authors <= (hi if lab != "10+" else 10**6))).mean() * 100
+    a1.text(x_, top * 0.97, f"{lab}\n{sh:.0f}%", ha="center", va="top", fontsize=11, weight="bold", color=INK)
+a1.text(15, top * 0.45, f"largest paper:\n{d.n_authors.max():,} authors", ha="center", fontsize=10.8, color=INK)
+a1.set_xlabel("Authors per paper (20+ grouped at 20)"); a1.set_ylabel("Papers")
 a1.yaxis.set_major_formatter(plt.FuncFormatter(lambda v, _: f"{v/1000:.0f}k"))
 a1.set_title("Authors per paper", loc="left", fontsize=13.5)
 a2.hist(d.abs_words.clip(upper=400), bins=np.arange(0, 405, 10), color="#00b894", edgecolor="white", linewidth=0.5)
