@@ -19,7 +19,7 @@ from paths import RAW, INTERIM, PROCESSED, OUT
 
 TAB, FIG = OUT / "tables", OUT / "figures"
 INK, INK2, BLUE, GREY = "#191919", "#666666", "#257de0", "#bdbdbd"
-plt.rcParams.update({"font.size": 10, "axes.spines.top": False, "axes.spines.right": False,
+plt.rcParams.update({"font.size": 13, "axes.titlepad": 16, "axes.spines.top": False, "axes.spines.right": False,
                      "axes.edgecolor": "#bbbbbb", "xtick.color": INK2, "ytick.color": INK2})
 START, END_MAIN, END_EXT = pd.Period("2016-12"), pd.Period("2025-11"), pd.Period("2026-09")
 
@@ -124,12 +124,12 @@ n = len(p2)
 for i, r in p2.iterrows():
     x = i / n
     ax.add_patch(plt.Rectangle((x + 0.01, 0.25), 1 / n - 0.05, 0.6, color="#eef4fc" if i < n - 1 else "#d4e5fa", ec=BLUE, lw=1))
-    ax.text(x + 0.5 / n - 0.015, 0.68, r.step.replace(" (", "\n("), ha="center", va="center", fontsize=8, color=INK, wrap=True)
-    ax.text(x + 0.5 / n - 0.015, 0.45, f"{r.papers:,}", ha="center", va="center", fontsize=12, weight="bold", color=INK)
+    ax.text(x + 0.5 / n - 0.015, 0.68, r.step.replace(" (", "\n("), ha="center", va="center", fontsize=10.8, color=INK, wrap=True)
+    ax.text(x + 0.5 / n - 0.015, 0.45, f"{r.papers:,}", ha="center", va="center", fontsize=16.2, weight="bold", color=INK)
     if i:
         ax.annotate("", xy=(x + 0.01, 0.55), xytext=(x - 0.04, 0.55), arrowprops={"arrowstyle": "->", "color": INK2})
-        ax.text(x - 0.015, 0.12, f"-{r.removed:,}", ha="center", fontsize=8, color=INK2)
-ax.set_title("Data preparation: from raw snapshot to analysis set", loc="left", fontsize=11)
+        ax.text(x - 0.015, 0.12, f"-{r.removed:,}", ha="center", fontsize=10.8, color=INK2)
+ax.set_title("Data preparation: from raw snapshot to analysis set", loc="left", fontsize=14.9)
 fig.tight_layout(); fig.savefig(FIG / "P1_cleaning_flow.png", dpi=200); plt.close(fig)
 
 # P2 missingness
@@ -137,9 +137,9 @@ q = p1.sort_values("missing_%")
 fig, ax = plt.subplots(figsize=(7, 4))
 ax.barh(q.column, q["missing_%"], color=[BLUE if u != "not used" else GREY for u in q.used_for], height=0.6)
 for y, v in enumerate(q["missing_%"]):
-    ax.text(v + 1, y, f"{v:.1f}%", va="center", fontsize=8, color=INK)
+    ax.text(v + 1, y, f"{v:.1f}%", va="center", fontsize=10.8, color=INK)
 ax.set_xlim(0, 105); ax.set_xlabel("Missing or empty values (% of 3,224,635 papers)")
-ax.set_title("Missing values per column (blue = used in analysis)", loc="left", fontsize=11)
+ax.set_title("Missing values per column (blue = used in analysis)", loc="left", fontsize=14.9)
 fig.tight_layout(); fig.savefig(FIG / "P2_missing_values.png", dpi=200); plt.close(fig)
 
 # P3 validation
@@ -148,9 +148,9 @@ x = np.arange(len(p4))
 ax.bar(x - 0.2, p4.official_arxiv_stats / 1000, 0.38, color=GREY, label="arXiv official statistics")
 ax.bar(x + 0.2, p4.this_dataset_clean / 1000, 0.38, color=BLUE, label="This dataset after cleaning")
 for i, r in p4.iterrows():
-    ax.text(i, max(r.official_arxiv_stats, r.this_dataset_clean) / 1000 + 4, f"{r['match_%']:.1f}%", ha="center", fontsize=8, color=INK)
+    ax.text(i, max(r.official_arxiv_stats, r.this_dataset_clean) / 1000 + 4, f"{r['match_%']:.1f}%", ha="center", fontsize=10.8, color=INK)
 ax.set_xticks(x, p4.year); ax.set_ylabel("Papers per year (thousands)")
-ax.legend(frameon=False, fontsize=8, loc="upper left")
-ax.set_title("Validation: dataset vs arXiv's official yearly counts", loc="left", fontsize=11)
+ax.legend(frameon=False, fontsize=10.8, loc="upper left")
+ax.set_title("Validation: dataset vs arXiv's official yearly counts", loc="left", fontsize=14.9)
 fig.tight_layout(); fig.savefig(FIG / "P3_validation.png", dpi=200); plt.close(fig)
 print("done")

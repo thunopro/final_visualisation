@@ -8,7 +8,7 @@ SRC = Path(__file__).resolve().parents[1] / "outputs" / "figures"
 DST = Path(__file__).resolve().parent / "fig"
 DST.mkdir(exist_ok=True)
 for name in ["P1_cleaning_flow", "E2_seasonality", "E4_distributions", "Q1a_yearly_papers", "Q2a_field_mix",
-             "Q2b_category_change", "Q2c_crosslisting", "Q3a_team_size", "Q3b_solo_and_large_teams"]:
+             "Q2b_category_change", "Q2c_crosslisting", "Q2d_llm_mentions", "Q1b_monthly_windows", "Q2e_ai_topics_mix", "Q3a_team_size", "Q3b_solo_and_large_teams"]:
     im = Image.open(SRC / f"{name}.png").convert("RGB")
     ink = (np.asarray(im).min(axis=2) < 200).any(axis=1)   # rows containing any dark pixel
     rows = np.where(ink)[0]

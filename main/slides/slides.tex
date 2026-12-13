@@ -62,6 +62,7 @@
 {\large\color{slate} #3}
 \end{frame}}}
 
+\newcommand{\tile}[2]{\begin{tikzpicture}\node[fill=tint,rounded corners=3pt,minimum width=2.6cm,minimum height=1.4cm,align=center,inner sep=4pt]{{\fontsize{17}{19}\selectfont\bfseries #1}\\[2pt]{\small\color{slate}#2}};\end{tikzpicture}}
 \begin{document}
 
 % ================================================================ opening
@@ -74,15 +75,15 @@
 \end{frame}}
 
 \renewcommand{\rqtag}{\textbf{Why this question}}
-\begin{frame}{Papers read differently after ChatGPT. Did the research itself change?}
+\begin{frame}{ChatGPT can help researchers at every step. Did research itself change?}
 \vspace{0.9cm}
 \begin{columns}[T]
 \column{0.45\textwidth}
 {\color{slate}\large What we already know}\\[0.3cm]
-{\Large Words like \emph{delve} and \emph{underscore} became much more common in abstracts.}
+{\Large ChatGPT has changed how many people work. For researchers, it helps to write, code and read papers.}
 \column{0.45\textwidth}
 {\color{slate}\large What we do not know}\\[0.3cm]
-{\Large Whether the number of papers, their fields and their team sizes changed too.}
+{\Large Whether research changed too: how many papers appear, in which fields, and how many people write them.}
 \end{columns}
 \end{frame}
 
@@ -92,91 +93,96 @@
 \renewcommand{\arraystretch}{2.1}
 \begin{tabular}{@{}p{1.4cm}p{2.3cm}>{\raggedright\arraybackslash}p{9.6cm}@{}}
 \textcolor{cblue}{\bfseries\Large RQ1} & {\Large\bfseries Volume} & {\fontsize{14}{17}\selectfont How did the number of new papers change after ChatGPT?}\\
-\textcolor{cblue}{\bfseries\Large RQ2} & {\Large\bfseries Fields} & {\fontsize{14}{17}\selectfont Which fields and topics grew, and do papers still list a second category?}\\
+\textcolor{cblue}{\bfseries\Large RQ2} & {\Large\bfseries Fields} & {\fontsize{14}{17}\selectfont Which fields and topics grew?}\\
 \textcolor{cblue}{\bfseries\Large RQ3} & {\Large\bfseries Authors} & {\fontsize{14}{17}\selectfont How did the number of authors per paper change?}\\
 \end{tabular}
 \end{frame}
 
 % ================================================================ data
 \renewcommand{\rqtag}{\textbf{The data}}
-\begin{frame}{Our data: the full arXiv archive of 3.2 million papers}
-\vspace{0.7cm}
-\begin{columns}[c]
-\column{0.45\textwidth}
-{\fontsize{30}{32}\selectfont\bfseries \NrawM\ million}\\[0.05cm]{\large\color{slate}papers, everything posted up to October 2026}\\[0.5cm]
-{\large arXiv is the main preprint server for computer science, physics and mathematics.}\\[0.3cm]
-{\color{slate}Cornell University, open licence (CC0)}
-\column{0.5\textwidth}
-\begin{tikzpicture}
-\node[dbox,fill=tint,draw=tint,text width=5.6cm,align=left,font=\normalsize,inner sep=10pt] {\textbf{One record}\\[6pt]
-{\color{slate}id}\quad 2511.14688\\
-{\color{slate}submitted}\quad 18 Nov 2025\\
-{\color{slate}categories}\quad cs.CL, cs.AI\\
-{\color{slate}authors}\quad 3 names};
-\end{tikzpicture}
-\end{columns}
+\begin{frame}{Our data: one row for every paper on arXiv}
+\vspace{0.4cm}
+\centering
+\tile{3.2 million}{papers (rows)}\hfill
+\tile{14}{columns}\hfill
+\tile{1991 -- 2026}{all years}\hfill
+\tile{CC0}{open licence, Cornell}\\[0.55cm]
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{@{}l l l l c@{}}
+\textbf{Column} & \textbf{Type} & \textbf{Example: paper 2511.14688} & \textbf{Becomes} & \\
+\midrule
+versions        & date & first version 18 Nov 2025          & month          & \textcolor{cblue}{\bfseries RQ1}\\
+categories      & text & cs.CL cs.AI                         & field, AI topic & \textcolor{cblue}{\bfseries RQ2}\\
+title, abstract & text & \dots\ NLP using \textbf{LLMs}      & mentions LLMs  & \textcolor{cblue}{\bfseries RQ2}\\
+authors         & list & Gladstone, Fang, Stewart            & team size      & \textcolor{cblue}{\bfseries RQ3}\\
+\bottomrule
+\end{tabular}
 \end{frame}
 
-\begin{frame}{We keep the two million papers from December 2016 to September 2026}
-\vspace{0.6cm}
-\chart[3.6cm]{P1_cleaning_flow.png}
-\vspace{0.3cm}
-\centering{\large Duplicates and withdrawn papers are removed. Our yearly counts match arXiv's official figures within 0.3\%.}
+\begin{frame}{After cleaning, we keep two million papers}
+\vspace{0.9cm}
+\centering
+\begin{tikzpicture}
+\node[align=center] (a) at (0,0) {{\fontsize{30}{32}\selectfont\bfseries\color{slate}3.2 million}\\[4pt]{\large\color{slate}papers in the archive}};
+\node[align=center] (b) at (9.0,0) {{\fontsize{30}{32}\selectfont\bfseries\color{cblue}2.0 million}\\[4pt]{\large papers we study}};
+\draw[-{Stealth[length=8pt]},line width=1.6pt,slate] ([xshift=0.3cm]a.east) -- ([xshift=-0.3cm]b.west)
+  node[midway,above=3pt,align=left,font=\normalsize,text=ink] {remove copies and\\ withdrawn papers}
+  node[midway,below=3pt,align=left,font=\normalsize,text=ink] {keep Dec 2016 --\\ Sep 2026};
+\end{tikzpicture}\\[1.2cm]
+{\large Our yearly counts match arXiv's official figures almost exactly.}
 \end{frame}
 
 % ================================================================ exploring
 \renewcommand{\rqtag}{\textbf{Exploring the data}}
-\begin{frame}{Two patterns in the data shaped our method}
+\begin{frame}{Papers follow a yearly cycle, and a few have huge author lists}
 \vspace{0.2cm}
 \begin{columns}[T]
 \column{0.49\textwidth}\centering
 {\large\bfseries January is quiet, October is busy}\\[0.15cm]
-\includegraphics[height=4.3cm,width=\linewidth,keepaspectratio]{E2_seasonality.png}\\[0.15cm]
-{\large So we compare the same months.}
+\includegraphics[height=3.6cm,width=\linewidth,keepaspectratio]{E2_seasonality.png}\\[0.15cm]
+{\large So we compare whole 36-month windows.}
 \column{0.49\textwidth}\centering
 {\large\bfseries A few papers have 1,000+ authors}\\[0.15cm]
-\includegraphics[height=4.3cm,width=\linewidth,keepaspectratio]{E4a_authors.png}\\[0.15cm]
-{\large So we use shares, not averages.}
+\includegraphics[height=3.6cm,width=\linewidth,keepaspectratio]{E4a_authors.png}\\[0.15cm]
+{\large So we count shares, not averages.}
 \end{columns}
 \end{frame}
 
 % ================================================================ method
-\renewcommand{\rqtag}{\textbf{Method: temporal analysis (Family D)}}
-\begin{frame}{We compare three years before ChatGPT with three after}
-\vspace{0.3cm}
+\renewcommand{\rqtag}{\textbf{Method}}
+\begin{frame}{We compare three equal windows of 36 months around ChatGPT}
+\vspace{0.2cm}
 \centering
-\begin{tikzpicture}
-\node[stage,fill=tint,draw=tint] (d) {\textbf{arXiv}\\[2pt]\NrawM\ million\\ records};
-\node[stage,right=0.32cm of d] (p) {\textbf{Clean}\\[2pt]\NcleanM\ million\\ papers};
-\node[stage,right=0.32cm of p] (m) {\textbf{Describe}\\[2pt]month, field,\\ authors};
-\node[stage,right=0.32cm of m] (s) {\textbf{Count}\\[2pt]by month};
-\node[stage,right=0.32cm of s] (c) {\textbf{Compare}\\[2pt]before vs\\ after};
-\node[rqbox,right=0.45cm of c,yshift=0.7cm] (r1) {RQ1 Volume};
-\node[rqbox,right=0.45cm of c] (r2) {RQ2 Fields};
-\node[rqbox,right=0.45cm of c,yshift=-0.7cm] (r3) {RQ3 Authors};
-\draw[arr] (d) -- (p); \draw[arr] (p) -- (m); \draw[arr] (m) -- (s); \draw[arr] (s) -- (c);
-\foreach \r in {r1,r2,r3} \draw[arr] (c.east) -- (\r.west);
-\end{tikzpicture}\\[0.7cm]
-\begin{tikzpicture}[x=1.15cm]
+\begin{tikzpicture}[x=1.15cm,y=0.85cm]
 \draw[slate,line width=0.6pt] (0,0) -- (9.9,0);
 \foreach \y/\l in {0.08/2017,2.08/2019,4.08/2021,6.08/2023,8.08/2025} \draw[slate] (\y,0) -- (\y,-0.12) node[below,font=\small]{\l};
-\fill[color=black!8] (0,0.2) rectangle (3,1.3);
-\fill[color=black!18] (3,0.2) rectangle (6,1.3);
-\fill[color=tint] (6,0.2) rectangle (9,1.3);
-\fill[color=black!5] (9,0.2) rectangle (9.83,1.3);
-\node[font=\small\bfseries] at (1.5,0.75) {Earlier};
-\node[font=\small\bfseries] at (4.5,0.75) {Before};
-\node[font=\small\bfseries] at (7.5,0.75) {After};
-\node[font=\footnotesize,text=slate] at (9.42,0.75) {2026};
-\draw[ink,line width=1.2pt] (6,0) -- (6,1.7) node[above,font=\small\bfseries]{ChatGPT, 30 Nov 2022};
-\end{tikzpicture}
+\fill[color=black!8] (0,0.2) rectangle (3,1.5);
+\fill[color=black!18] (3,0.2) rectangle (6,1.5);
+\fill[color=tint] (6,0.2) rectangle (9,1.5);
+\fill[color=black!5] (9,0.2) rectangle (9.83,1.5);
+\node[align=center] at (1.5,0.85) {\textbf{Earlier}\\[-1pt]{\footnotesize Dec 2016 -- Nov 2019}};
+\node[align=center] at (4.5,0.85) {\textbf{Before}\\[-1pt]{\footnotesize Dec 2019 -- Nov 2022}};
+\node[align=center] at (7.5,0.85) {\textbf{After}\\[-1pt]{\footnotesize Dec 2022 -- Nov 2025}};
+\node[align=center,text=slate] at (9.42,0.85) {\footnotesize 2026\\[-1pt]\footnotesize Jan--Sep};
+\draw[ink,line width=1.2pt] (6,0) -- (6,1.9) node[above,font=\small\bfseries]{ChatGPT, 30 Nov 2022};
+\end{tikzpicture}\\[0.5cm]
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{11.5cm}@{}}
+{\bfseries 1} & {In each window we take the monthly average: papers a month, or the share of papers in a group.}\\[0.2cm]
+{\bfseries 2} & {\textbf{Before} $\rightarrow$ \textbf{After} shows the change around ChatGPT.}\\[0.2cm]
+{\bfseries 3} & {\textbf{Earlier} $\rightarrow$ \textbf{Before} shows the old trend. A change is new only if it differs from the old trend.}\\
+\end{tabular}
 \end{frame}
 
 % ================================================================ RQ1
 \renewcommand{\rqtag}{\textbf{RQ1 Volume}}
-\begin{frame}{Growth stalled in 2021 and 2022, then returned at 12--17\% a year}
+\begin{frame}{Each window had about a third more papers than the one before}
+\chart[5.0cm]{Q1b_monthly_windows.png}
+\centering{\large The rise after ChatGPT is about as large as the rise before it.}
+\end{frame}
+
+\begin{frame}{Growth paused in 2021 and 2022, then came back at about 15\% a year}
 \chart[4.6cm]{Q1a_yearly_papers.png}
-\answer{RQ1}{Still growing, and fast growth is back after two flat years.}
+\answer{RQ1}{arXiv keeps growing at its old pace. Growth paused in 2021--22 and picked up again after ChatGPT.}
 \end{frame}
 
 % ================================================================ RQ2
@@ -186,13 +192,14 @@
 \centering{\large The rise began long before ChatGPT.}
 \end{frame}
 
-\begin{frame}{Inside computer science, vision and language gained the most share}
-\chart[5.6cm]{Q2b_category_change.png}
+\begin{frame}{AI topics grew from a tenth of arXiv to a third}
+\chart[5.0cm]{Q2e_ai_topics_mix.png}
+\centering{\large AI includes machine learning, vision, language and robotics.}
 \end{frame}
 
-\begin{frame}{Fewer papers now list a second category}
-\chart[4.6cm]{Q2c_crosslisting.png}
-\answer{RQ2}{CS keeps growing, led by AI, while papers list fewer categories.}
+\begin{frame}{One in four computer science papers now mentions large language models}
+\chart[4.6cm]{Q2d_llm_mentions.png}
+\answer{RQ2}{Computer science keeps its old rise, driven by AI, and AI now centres on language models.}
 \end{frame}
 
 % ================================================================ RQ3
@@ -201,9 +208,9 @@
 \chart[6.0cm]{Q3a_team_size.png}
 \end{frame}
 
-\begin{frame}{Large CS teams rose from 3\% to 8\% of papers, and single authors came back}
+\begin{frame}{Large CS teams grew from 2\% to 8\% of papers, and single authors came back in 2026}
 \chart[4.4cm]{Q3b_solo_and_large_teams.png}
-\answer{RQ3}{Teams grew larger, but single authors came back in 2026.}
+\answer{RQ3}{Teams of 4--9 became the norm and large CS teams grew. Single authors rose again in 2026.}
 \end{frame}
 
 % ================================================================ closing
@@ -211,7 +218,7 @@
 \begin{frame}{The three answers in one table}
 \vspace{0.1cm}
 \centering
-{\fontsize{11}{14}\selectfont\renewcommand{\arraystretch}{1.2}\setlength{\tabcolsep}{10pt}\fittable{\input{tables/answers}}}\\[0.35cm]
+{\fontsize{11}{14}\selectfont\renewcommand{\arraystretch}{1.2}\setlength{\tabcolsep}{10pt}\fittable{\input{tables/answers}}}\\[0.2cm]
 {\large The 2026 changes are early signals, not yet a trend.}
 \end{frame}
 

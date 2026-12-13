@@ -1,26 +1,31 @@
 # Outline: what each slide and each page says
 
-## Slides (`slides/slides.pdf`, 15 slides, about 10 minutes)
+## Slides (`slides/slides.pdf`, 16 slides, about 11 minutes)
 
 Each slide makes one point. The title states the point; the chart is the evidence; a yellow **Answer** line closes each research question.
 
 | # | Section | Title (the point) | Evidence |
 |---|---|---|---|
 | 1 | — | Research on arXiv before and after ChatGPT | Name, student ID, class |
-| 2 | Why this question | Papers read differently after ChatGPT. Did the research itself change? | What we know (wording changed) vs what we do not know (volume, fields, teams) |
+| 2 | Why this question | ChatGPT can help researchers at every step. Did research itself change? | What we know vs what we do not know |
 | 3 | Questions | We ask three questions about arXiv | RQ1 Volume, RQ2 Fields, RQ3 Authors |
-| 4 | The data | Our data: the full arXiv archive of 3.2 million papers | Source and licence; one sample record |
-| 5 | The data | We keep the two million papers from December 2016 to September 2026 | Cleaning flow (P1); counts match arXiv's official figures within 0.3% |
-| 6 | Exploring the data | Two patterns in the data shaped our method | Seasonality (E2): compare the same months. Author counts (E4): use shares, not averages |
-| 7 | Method | We compare three years before ChatGPT with three after | 5-step pipeline (Family D) and the timeline of the windows |
-| 8 | RQ1 Volume | Growth stalled in 2021 and 2022, then returned at 12–17% a year | Papers per year (Q1a). **Answer RQ1** |
-| 9 | RQ2 Fields | Computer science has grown steadily towards half of arXiv | Field mix by year (Q2a); the rise began before ChatGPT |
-| 10 | RQ2 Fields | Inside computer science, vision and language gained the most share | Category share change (Q2b) |
-| 11 | RQ2 Fields | Fewer papers now list a second category | Cross-listing by field (Q2c). **Answer RQ2** |
-| 12 | RQ3 Authors | Teams of four to nine authors became the most common by 2023 | Team-size mix by year (Q3a) |
-| 13 | RQ3 Authors | Large CS teams rose from 3% to 8% of papers, and single authors came back | Single authors and 10+ author teams by field (Q3b). **Answer RQ3** |
-| 14 | Putting it together | The three answers in one table | Before / after / January–September 2026, rounded numbers |
-| 15 | Limits | What this study cannot tell us | Not causal; arXiv only (about 7% of world science); 2026 incomplete. Thank you |
+| 4 | The data | Our data: one row for every paper on arXiv | 3.2 million rows, 14 columns, 1991–2026, CC0; columns used, example record, what each becomes |
+| 5 | The data | After cleaning, we keep two million papers | 3.2 million → 2.0 million; counts match arXiv's official figures |
+| 6 | Exploring the data | Papers follow a yearly cycle, and a few have huge author lists | Seasonality (E2); author counts (E4a) |
+| 7 | Method | We compare three equal windows of 36 months around ChatGPT | Earlier / Before / After / 2026; monthly averages; a change is new only if it differs from the old trend |
+| 8 | RQ1 Volume | Each window had about a third more papers than the one before | Monthly papers with window averages (Q1b) |
+| 9 | RQ1 Volume | Growth paused in 2021 and 2022, then came back at about 15% a year | Papers per year (Q1a). **Answer RQ1** |
+| 10 | RQ2 Fields | Computer science has grown steadily towards half of arXiv | Field mix by year (Q2a) |
+| 11 | RQ2 Fields | AI topics grew from a tenth of arXiv to a third | Field mix with AI topics apart (Q2e) |
+| 12 | RQ2 Fields | One in four computer science papers now mentions large language models | LLM mentions by field (Q2d). **Answer RQ2** |
+| 13 | RQ3 Authors | Teams of four to nine authors became the most common by 2023 | Team-size mix by year (Q3a) |
+| 14 | RQ3 Authors | Large CS teams grew from 2% to 8% of papers, and single authors came back in 2026 | Single authors and 10+ author teams by field (Q3b). **Answer RQ3** |
+| 15 | Putting it together | The three answers in one table | Earlier / before / after / 2026, rounded numbers |
+| 16 | Limits | What this study cannot tell us | Not causal; arXiv only; 2026 incomplete. Thank you |
+
+"AI topics" = primary category cs.LG, cs.CV, cs.CL, cs.AI, cs.RO or cs.NE. "Mentions LLMs" = title or abstract contains "large language model(s)", "LLM(s)", "ChatGPT" or "GPT-3/4" (`src/10_arxiv_build.py`).
+
+A 49-row sample of the data, raw columns plus derived variables, is in `data/sample/arxiv_sample.csv`.
 
 The speaker script (Vietnamese) with timings and likely questions is `slides/speaker_script_vi.md`.
 
@@ -40,7 +45,7 @@ Written like the slides: plain sentences and a few rounded numbers; exact values
 
 | Figure | Script | Used in |
 |---|---|---|
-| P1, P3 (P2 profile only) | `src/12_profiling_preparation.py` | slide 5; paper Fig. 1 |
+| P1, P3 (P2 profile only) | `src/12_profiling_preparation.py` | paper Fig. 1 (slide 5 is drawn in LaTeX) |
 | E2, E4 (E1, E3, E5 extra EDA) | `src/13_eda.py` | slide 6; paper Fig. 2 |
 | D1 technique diagram | `src/14_technique_diagram.py` | paper Fig. 3 (slide 7 is drawn in LaTeX) |
-| Q1a–Q3b, S1 | `src/17_rq_volume_fields_authors.py` | slides 8–13; paper Figs. 4–11 |
+| Q1a–Q3b, S1 | `src/17_rq_volume_fields_authors.py` | slides 8–14; paper Figs. 4–11 |

@@ -16,23 +16,22 @@ def write(name, body):
 
 # ---------- Answers table: before and after windows (36 months each) and January-September 2026
 P = Path(__file__).resolve().parents[1] / "data" / "processed" / "arxiv_clean.parquet"
-dd = pd.read_parquet(P, columns=["period", "month", "field", "primary", "is_cross", "n_authors"])
-G = {Bp_: dd[dd.period == Bp_] for Bp_ in ("before (Dec19-Nov22)", "after (Dec22-Nov25)")}
+dd = pd.read_parquet(P, columns=["period", "month", "field", "primary", "is_cross", "n_authors", "mentions_llm"])
+G = {Bp_: dd[dd.period == Bp_] for Bp_ in ("earlier (Dec16-Nov19)", "before (Dec19-Nov22)", "after (Dec22-Nov25)")}
 G["y2026"] = dd[pd.to_datetime(dd.month).dt.year == 2026]
-MON = {"before (Dec19-Nov22)": 36, "after (Dec22-Nov25)": 36, "y2026": 9}
-Bp, Ap, Xp = "before (Dec19-Nov22)", "after (Dec22-Nov25)", "y2026"
+MON = {"earlier (Dec16-Nov19)": 36, "before (Dec19-Nov22)": 36, "after (Dec22-Nov25)": 36, "y2026": 9}
+Ep, Bp, Ap, Xp = "earlier (Dec16-Nov19)", "before (Dec19-Nov22)", "after (Dec22-Nov25)", "y2026"
 w = pd.read_csv(T / "Q1b_monthly_by_period.csv").set_index("period")
 r0 = lambda x: f"{x:.0f}\\%"          # whole percent on slides
 h100 = lambda x: f"{round(x, -2):,.0f}"  # nearest hundred
 def by(fn):
-    return [fn(G[p_]) for p_ in (Bp, Ap, Xp)]
+    return [fn(G[p_]) for p_ in (Ep, Bp, Ap, Xp)]
 cs = lambda g: g[g.field == "Computer science"]
 ind = [
-    ("RQ1", "New papers a month", [h100(len(G[p_]) / MON[p_]) for p_ in (Bp, Ap, Xp)], None),
+    ("RQ1", "New papers a month", [h100(len(G[p_]) / MON[p_]) for p_ in (Ep, Bp, Ap, Xp)], None),
     ("RQ2", "Computer science share", by(lambda g: r0((g.field == "Computer science").mean() * 100)), None),
-    ("RQ2", "AI and language papers a month", [h100(G[p_].primary.isin(["cs.AI", "cs.CL"]).sum() / MON[p_]) for p_ in (Bp, Ap, Xp)], None),
-    ("RQ2", "Papers with two or more categories", by(lambda g: r0(g.is_cross.mean() * 100)), None),
-    ("RQ3", "Average authors per paper", by(lambda g: f"{g.n_authors.mean():.1f}"), None),
+    ("RQ2", "AI topics share of arXiv", by(lambda g: r0(g.primary.isin(["cs.LG", "cs.CV", "cs.CL", "cs.AI", "cs.RO", "cs.NE"]).mean() * 100)), None),
+    ("RQ2", "CS papers that mention language models", by(lambda g: r0(cs(g).mentions_llm.mean() * 100)), None),
     ("RQ3", "Single-author papers", by(lambda g: r0((g.n_authors == 1).mean() * 100)), None),
     ("RQ3", "CS papers with 10+ authors", by(lambda g: r0((cs(g).n_authors >= 10).mean() * 100)), None),
 ]
@@ -44,12 +43,12 @@ for rq, lab_, v, k in ind:
     if k is not None:
         v[k] = HI(v[k])
     rq_cell = rf"\textcolor{{cblue}}{{\bfseries {rq}}}" if rq != last else ""
-    rows.append(f"{rq_cell} & {lab_} & {v[0]} & {AFTER}{v[1]} & {v[2]}\\\\")
+    rows.append(f"{rq_cell} & {lab_} & {v[0]} & {v[1]} & {AFTER}{v[2]} & {v[3]}\\\\")
     last = rq
-write("answers", r"""\begin{tabular}{@{}llrrr@{}}
+write("answers", r"""\begin{tabular}{@{}llrrrr@{}}
 \toprule
- & Indicator & Before & \cellcolor{tint}After & 2026\\
- & & {\footnotesize Dec 2019 -- Nov 2022} & \cellcolor{tint}{\footnotesize Dec 2022 -- Nov 2025} & {\footnotesize Jan -- Sep 2026}\\
+ & Indicator & Earlier & Before & \cellcolor{tint}After & 2026\\
+ & & {\footnotesize Dec 2016 -- Nov 2019} & {\footnotesize Dec 2019 -- Nov 2022} & \cellcolor{tint}{\footnotesize Dec 2022 -- Nov 2025} & {\footnotesize Jan -- Sep 2026}\\
 \midrule
 """ + "\n".join(rows) + r"""
 \bottomrule
