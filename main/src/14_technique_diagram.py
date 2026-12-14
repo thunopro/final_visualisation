@@ -1,5 +1,5 @@
 """Step 3 - Technique diagram (Family D, temporal analytics): descriptive time-series analysis with a
-before/after-ChatGPT window comparison.
+before/after-ChatGPT period comparison.
 
 Course conventions (week 9): one reading direction, colour by role (data / processing / output),
 dashed = checks and tests, data sizes on arrows, legend, overview on top and zoom-in panels below.
@@ -24,6 +24,7 @@ ex = d[d.id == EX].iloc[0]
 cs = d[d.field == "Computer science"]
 big = {p: int(((cs.period == p) & (cs.n_authors >= 10)).sum()) for p in (B, A)}
 ncs = {p: int((cs.period == p).sum()) for p in (B, A)}
+csm = (d.assign(c=d.field == "Computer science").groupby(["period", "month"]).c.mean() * 100).groupby(level=0).mean()
 nov = d[d.month == ex.month]
 nov_cs = int((nov.field == "Computer science").sum())
 
@@ -59,8 +60,8 @@ arrow(17.7, MY, 22.3, MY, f"{3224635:,}\npapers")
 arrow(42.7, MY, 47.3, MY, f"{N:,}\npapers")
 arrow(69.7, MY, 74.3, MY, f"{N:,}\nrows")
 arrow(93.7, MY, 98.3, MY, f"{NM} x 4\nvalues")
-outs = [("RQ1  Volume", "papers per month / year\ngrowth %, window averages"),
-        ("RQ2  Fields", "field and category shares (pp)\n% cross-listed papers"),
+outs = [("RQ1  Volume", "papers per month / year\ngrowth %, period averages"),
+        ("RQ2  Fields", "field and category shares (pp)\n% AI topics, % LLM mentions"),
         ("RQ3  Authors", "team-size groups, % solo, % 10+\nmedian [IQR] authors")]
 OH, GAP = 6.3, 0.8
 for i, (t, b_) in enumerate(outs):
@@ -69,7 +70,7 @@ for i, (t, b_) in enumerate(outs):
     arrow(114.7, MY, 118.3, yy + OH / 2)
 CY, CH = 45.5, 8
 box(23, CY, 19, CH, "Check: official counts", "yearly totals match arXiv\nstatistics 99.8-100.3%", "check", fs=8)
-box(66, CY, 30, CH, "Check: seasonality", "Jan low, Oct high (EDA)\n-> compare equal Dec-Nov windows", "check", fs=8)
+box(66, CY, 30, CH, "Check: seasonality", "Jan low, Oct high (EDA)\n-> compare equal Dec-Nov periods", "check", fs=8)
 box(119, CY, 29, CH, "Test: Mann-Whitney U", "36 monthly values before\nvs 36 after (two-sided)", "check", fs=8)
 arrow(32.5, CY + CH + 0.4, 32.5, Y - 0.5, dashed=True)
 arrow(96.5, CY + CH / 2, 106.5, Y - 0.5, dashed=True)
@@ -80,8 +81,8 @@ for i, (r, lab) in enumerate([("data", "data"), ("proc", "processing step"), ("o
     ax.add_patch(FancyBboxPatch((lx, ly - i * 2.6), 2.4, 1.6, boxstyle="round,pad=0.1", fc=fc, ec=ec, ls="--" if r == "check" else "-"))
     ax.text(lx + 3.4, ly - i * 2.6 + 0.8, lab, va="center", fontsize=8, color=INK)
 
-# ---------------- (b) study windows ----------------
-ax.text(1, 39, "b. Zoom-in: study windows (36 months each, same calendar months)", fontsize=11, weight="bold", color=INK, va="top")
+# ---------------- (b) study periods ----------------
+ax.text(1, 39, "b. Zoom-in: study periods (three years each, same calendar months)", fontsize=11, weight="bold", color=INK, va="top")
 wins = [("earlier\nbaseline", "Dec 2016 - Nov 2019", per[E], 16, "#eef1f5", "#7a8699"),
         ("BEFORE\nChatGPT", "Dec 2019 - Nov 2022", per[B], 16, "#e3eefc", "#257de0"),
         ("AFTER\nChatGPT", "Dec 2022 - Nov 2025", per[A], 16, "#fdeadf", "#f47230"),
@@ -96,7 +97,7 @@ cx = 2 + 32 - 0.4
 ax.plot([cx, cx], [18.5, 33], color=INK, lw=1.2, ls="--")
 ax.text(cx, 33.3, "ChatGPT released 30 Nov 2022", ha="center", va="bottom", fontsize=8, color=INK)
 ax.text(2, 16.5, "Main comparison: AFTER vs BEFORE.  Baseline: BEFORE vs earlier (was the trend already there?).\n"
-        "Extension: does the change continue?  Equal Dec-Nov windows remove the seasonal pattern.",
+        "Extension: does the change continue?  Equal Dec-Nov periods remove the seasonal pattern.",
         fontsize=8, color=INK2, va="top", linespacing=1.4)
 
 # ---------------- (c) worked example ----------------
@@ -106,23 +107,23 @@ ax.text(77, 33, f"arXiv {EX}\nsubmitted: {ex.v1:%d %b %Y}\ncategories: cs.CL cs.
         fontsize=8, va="top", color=INK, linespacing=1.5, family="monospace")
 ax.add_patch(FancyBboxPatch((104, 19.5), 19, 14.5, boxstyle="round,pad=0.3,rounding_size=1", fc=ROLE["proc"][0], ec=ROLE["proc"][1]))
 ax.text(113.5, 33.1, "Step 2 output", ha="center", va="top", fontsize=8.5, weight="bold", color=INK)
-ax.text(104.8, 29.9, f"month   = {ex.month:%Y-%m}\nperiod  = after\nfield   = CS\ncross   = yes ({ex.n_cats} codes)\nauthors = {ex.n_authors} (2-3)",
+ax.text(104.8, 29.9, f"month   = {ex.month:%Y-%m}\nperiod  = after\nfield   = CS\nauthors = {ex.n_authors} (2-3)",
         fontsize=7.8, va="top", family="monospace", color=INK, linespacing=1.45)
 arrow(101.6, 26.5, 103.4, 26.5)
 ax.add_patch(FancyBboxPatch((126, 17.5), 22, 16.5, boxstyle="round,pad=0.3,rounding_size=1", fc=ROLE["out"][0], ec=ROLE["out"][1]))
 ax.text(137, 33.1, "Steps 3-4: aggregate", ha="center", va="top", fontsize=8.5, weight="bold", color=INK)
 ax.text(126.8, 29.9,
-        f"{ex.month:%b %Y}: 1 of {nov_cs:,} CS\n papers ({len(nov):,} in total)\n"
-        f"CS papers with 10+ authors\n before {big[B]:,}/{ncs[B]:,} = {big[B]/ncs[B]*100:.2f}%\n"
-        f" after {big[A]:,}/{ncs[A]:,} = {big[A]/ncs[A]*100:.2f}%\n change {(big[A]/ncs[A]-big[B]/ncs[B])*100:+.2f} pp",
+        f"{ex.month:%b %Y}: 1 of {nov_cs:,} CS\n papers ({len(nov):,} in total)\n CS share {nov_cs/len(nov)*100:.0f}%\n"
+        f"Mean monthly CS share\n earlier {csm[E]:.0f}%  before {csm[B]:.0f}%\n after {csm[A]:.0f}%\n"
+        f"Change {csm[B]-csm[E]:+.0f} pp, then {csm[A]-csm[B]:+.0f} pp\n -> the old trend",
         fontsize=7.4, va="top", family="monospace", color=INK, linespacing=1.4)
 arrow(123.6, 26.5, 125.4, 26.5)
 ax.text(76, 14.5, "Each paper becomes one row; each month becomes one value per field.\n"
-        "Answers are counts and shares with their denominators, compared across windows.",
+        "Answers are counts and shares with their denominators, compared across periods.",
         fontsize=8, color=INK2, va="top", linespacing=1.4)
 
 ax.text(1, 2.5, "Technique: descriptive time-series analysis (course Family D - temporal analytics): monthly series, 12-month moving average, seasonality, "
-        "before/after window comparison.\nStatistics: counts, % with denominators, percentage points (pp), median [IQR], Mann-Whitney U. "
+        "before/after period comparison.\nStatistics: counts, % with denominators, percentage points (pp), median [IQR], Mann-Whitney U. "
         "No causal claim. Source: arXiv Dataset (Cornell University, CC0).", fontsize=7.5, color=INK2, linespacing=1.4)
 fig.savefig(OUT / "figures" / "D1_technique_diagram.png", dpi=200)
 fig.savefig(OUT / "figures" / "D1_technique_diagram.pdf")

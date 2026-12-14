@@ -63,6 +63,7 @@
 \end{frame}}}
 
 \newcommand{\tile}[2]{\begin{tikzpicture}\node[fill=tint,rounded corners=3pt,minimum width=2.6cm,minimum height=1.05cm,align=center,inner sep=3pt]{{\fontsize{15}{17}\selectfont\bfseries #1}\\[2pt]{\small\color{slate}#2}};\end{tikzpicture}}
+\newcommand{\bx}[2]{\parbox[t][2.9cm][t]{2.78cm}{\raggedright{\bfseries #1}\\[4pt]#2}}
 \begin{document}
 
 % ================================================================ opening
@@ -131,28 +132,59 @@ doi         & 10.63744/UWoDSxRk90Vn & authors\_parsed & [[Gladstone, Clovis], \d
 \draw[-{Stealth[length=8pt]},line width=1.6pt,slate] ([xshift=0.3cm]a.east) -- ([xshift=-0.3cm]b.west)
   node[midway,above=3pt,align=center,font=\small,text=ink] {remove copies and\\ withdrawn papers};
 \end{tikzpicture}\\[1.2cm]
-{\large Our papers per year match the numbers arXiv publishes.}
+{\large Checked against arXiv's own statistics: every year matches within 0.3\%.}
 \end{frame}
+
 
 % ================================================================ exploring
 \renewcommand{\rqtag}{\textbf{Exploring the data}}
-\begin{frame}{Before comparing, two things in the data matter}
-\vspace{0.2cm}
-\begin{columns}[T]
-\column{0.49\textwidth}\centering
-{\large\bfseries January is quiet, October is busy}\\[0.15cm]
-\includegraphics[height=3.6cm,width=\linewidth,keepaspectratio]{E2_seasonality.png}\\[0.15cm]
-{\large $\rightarrow$ \textbf{Method:} we compare whole 36-month windows.}
-\column{0.49\textwidth}\centering
-{\large\bfseries Team sizes vary from 1 to 3,000+}\\[0.15cm]
-\includegraphics[height=3.6cm,width=\linewidth,keepaspectratio]{E4a_authors.png}\\[0.15cm]
-{\large $\rightarrow$ \textbf{RQ3:} we count these four team sizes.}
-\end{columns}
+\begin{frame}{A first look at the two million papers}
+\vspace{0.1cm}
+\centering
+{\small\bfseries Papers per year}\\[0.05cm]
+{\small\setlength{\tabcolsep}{12pt}\input{tables/eda_years}}\\[0.25cm]
+{\footnotesize\renewcommand{\arraystretch}{1.12}\setlength{\tabcolsep}{5pt}
+\begin{minipage}[t]{0.28\textwidth}\centering
+{\small\bfseries Fields}\\[0.05cm]
+\input{tables/eda_fields}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.32\textwidth}\centering
+{\small\bfseries Topics}\\[0.05cm]
+\input{tables/eda_top}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.32\textwidth}\centering
+{\small\bfseries Authors}\\[0.05cm]
+\input{tables/eda_teams}
+\end{minipage}}
+\end{frame}
+
+\begin{frame}{Papers by month of the year}
+\vspace{0.4cm}
+\centering
+\tile{\SeaJan\%}{January: holidays}\hspace{0.6cm}
+\tile{\SeaAug\%}{August: summer}\hspace{0.6cm}
+\tile{\SeaOct\%}{October: deadlines}\\[0.7cm]
+{\small\bfseries Each month as \% of an average month, 2017 -- 2025}\\[0.1cm]
+{\renewcommand{\arraystretch}{1.25}\fittable{\input{tables/eda_months}}}
+\end{frame}
+
+\begin{frame}{Four lessons from the data shape our method}
+\vspace{0.05cm}
+{\small\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{6.2cm}@{\hspace{0.8cm}}>{\raggedright\arraybackslash}p{6.4cm}@{}}
+{\color{slate}In the data} & {\color{slate}So in the analysis}\\
+\midrule
+January has 15\% fewer papers than an average month, and October 14\% more. & we only compare the same months of the year.\\
+arXiv was already growing fast before ChatGPT. & we also look at an earlier period, to see whether growth after ChatGPT is faster than before.\\
+Every field has more papers each year. & we look at each field's \textbf{share} of all papers, not its number of papers.\\
+Most papers have 2 to 9 authors, but a few have more than 3,000. & we group papers by team size (1, 2--3, 4--9, 10+ authors) instead of using the average.\\
+\bottomrule
+\end{tabular}}
 \end{frame}
 
 % ================================================================ method
 \renewcommand{\rqtag}{\textbf{Method}}
-\begin{frame}{We compare three equal windows of 36 months around ChatGPT}
+\begin{frame}{We compare three-year periods around ChatGPT}
 \vspace{0.2cm}
 \centering
 \begin{tikzpicture}[x=1.15cm,y=0.85cm]
@@ -167,24 +199,35 @@ doi         & 10.63744/UWoDSxRk90Vn & authors\_parsed & [[Gladstone, Clovis], \d
 \node[align=center] at (7.5,0.85) {\textbf{After}\\[-1pt]{\footnotesize Dec 2022 -- Nov 2025}};
 \node[align=center,text=slate] at (9.42,0.85) {\footnotesize 2026\\[-1pt]\footnotesize Jan--Sep};
 \draw[ink,line width=1.2pt] (6,0) -- (6,1.9) node[above,font=\small\bfseries]{ChatGPT, 30 Nov 2022};
-\end{tikzpicture}\\[0.5cm]
-\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{11.5cm}@{}}
-{\bfseries 1} & {In each window we take the monthly average: papers a month, or the share of papers in a group.}\\[0.2cm]
-{\bfseries 2} & {\textbf{Before} $\rightarrow$ \textbf{After} shows the change around ChatGPT.}\\[0.2cm]
-{\bfseries 3} & {\textbf{Earlier} $\rightarrow$ \textbf{Before} shows the old trend. A change is new only if it differs from the old trend.}\\
-\end{tabular}
+\end{tikzpicture}\\[0.9cm]
+{\large Each period has the same months, from December to November.}
+\end{frame}
+
+\begin{frame}{Four steps turn two million papers into answers}
+\vspace{0.8cm}
+\centering
+\begin{tikzpicture}[node distance=0.42cm,
+ ex/.style={dbox,align=center,font=\normalsize,text width=2.85cm,minimum height=2.1cm}]
+\node[ex,draw=slate] (p) {{\bfseries 1. Each paper}\\[6pt]month, field, authors};
+\node[ex,right=of p] (r) {{\bfseries 2. Each month}\\[6pt]count and share};
+\node[ex,right=of r] (m) {{\bfseries 3. Each period}\\[6pt]average of its months};
+\node[ex,right=of m,fill=tint] (c) {{\bfseries 4. Compare}\\[6pt]After vs Before\\Before vs Earlier};
+\draw[arr] (p) -- (r); \draw[arr] (r) -- (m); \draw[arr] (m) -- (c);
+\end{tikzpicture}\\[0.6cm]
+{\normalsize\color{slate} For example, a CS paper sent in November 2025 is counted in that month, in the After period.}\\[0.4cm]
+{\large A change is new only if it beats the old trend.}
 \end{frame}
 
 % ================================================================ RQ1
 \renewcommand{\rqtag}{\textbf{RQ1 Volume}}
-\begin{frame}{Each window had about a third more papers than the one before}
+\begin{frame}{Each three-year period had about a third more papers than the one before}
 \chart[5.0cm]{Q1b_monthly_windows.png}
 \centering{\large The rise after ChatGPT is about as large as the rise before it.}
 \end{frame}
 
-\begin{frame}{Growth paused in 2021 and 2022, then came back at about 15\% a year}
+\begin{frame}{arXiv grew at its old pace after ChatGPT, then jumped by almost a third in 2026}
 \chart[4.6cm]{Q1a_yearly_papers.png}
-\answer{RQ1}{arXiv keeps growing at its old pace. Growth paused in 2021--22 and picked up again after ChatGPT.}
+\answer{RQ1}{From 2023 to 2025, arXiv grew about as fast as before 2020. In 2026 it grew twice as fast, the first sign that AI tools may be speeding up research.}
 \end{frame}
 
 % ================================================================ RQ2
@@ -210,7 +253,7 @@ doi         & 10.63744/UWoDSxRk90Vn & authors\_parsed & [[Gladstone, Clovis], \d
 \chart[6.0cm]{Q3a_team_size.png}
 \end{frame}
 
-\begin{frame}{Large CS teams grew from 2\% to 8\% of papers, and single authors came back in 2026}
+\begin{frame}{Large CS teams grew from 3\% to 8\% of papers, and single authors came back in 2026}
 \chart[4.4cm]{Q3b_solo_and_large_teams.png}
 \answer{RQ3}{Teams of 4--9 became the norm and large CS teams grew. Single authors rose again in 2026.}
 \end{frame}
@@ -229,9 +272,16 @@ doi         & 10.63744/UWoDSxRk90Vn & authors\_parsed & [[Gladstone, Clovis], \d
 \vspace{0.6cm}
 {\Large
 These are changes in arXiv. They do not show that ChatGPT caused them.\\[0.5cm]
-arXiv holds about 7\% of the world's science papers.\\[0.5cm]
-2026 covers January to September, so it needs a full year.}\\[1.3cm]
-{\fontsize{24}{28}\selectfont\bfseries Thank you.} {\fontsize{16}{20}\selectfont\light\ Questions are welcome.}
+arXiv holds only about 7\% of the world's science papers, so the results may not hold for all of science.}
 \end{frame}
+
+{\setbeamertemplate{footline}{}
+\renewcommand{\rqtag}{}
+\begin{frame}
+\vspace{1.6cm}
+\centering
+{\fontsize{40}{46}\selectfont\bfseries Thank you}\\[0.5cm]
+{\fontsize{18}{22}\selectfont\light Questions are welcome.}
+\end{frame}}
 
 \end{document}

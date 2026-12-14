@@ -25,11 +25,11 @@ National Economics University, Hanoi, Vietnam}}
 \maketitle
 
 \begin{abstract}
-CChatGPT was released on 30 November 2022, and studies soon found its traces in the wording of scientific papers. This paper asks whether the research itself changed: how many papers are posted on arXiv, in which fields, and by how many authors. We use the full arXiv metadata, about two million papers from December 2016 to September 2026, and a descriptive time-series analysis that compares three years before ChatGPT with three years after. arXiv kept growing: after two flat years, fast yearly growth returned, and the number of new papers a month rose by about a third. Computer science kept rising towards half of all papers, a trend that began well before ChatGPT, and AI and language topics grew fastest. Fewer papers now list a second category. Large computer-science teams became much more common, while in 2026 single-author papers rose again after years of decline. These changes coincide with ChatGPT; they describe arXiv only and are not causal estimates.
+ChatGPT was released on 30 November 2022, and studies soon found its traces in the wording of scientific papers. This paper asks whether the research itself changed: how many papers are posted on arXiv, in which fields, and by how many authors. We use the full arXiv metadata, about two million papers from December 2016 to September 2026, and a descriptive time-series analysis that compares three years before ChatGPT with three years after. arXiv kept growing: after two flat years, growth returned to its old pace, then jumped by almost a third in 2026. Computer science kept rising towards half of all papers, a trend that began well before ChatGPT, and AI and language topics grew fastest. One in four computer-science papers now mentions large language models. Large computer-science teams became much more common, while in 2026 single-author papers rose again after years of decline. These changes coincide with ChatGPT; they describe arXiv only and are not causal estimates.
 \end{abstract}
 
 \begin{IEEEkeywords}
-arXiv, ChatGPT, scientometrics, time-series analysis, data visualisation, team size, interdisciplinarity
+arXiv, ChatGPT, scientometrics, time-series analysis, data visualisation, team size, field mix
 \end{IEEEkeywords}
 
 %======================================================================
@@ -37,13 +37,13 @@ arXiv, ChatGPT, scientometrics, time-series analysis, data visualisation, team s
 %======================================================================
 The public release of ChatGPT on 30 November 2022~\cite{openai2022} made a general-purpose language model freely available to researchers. Within months, journals debated whether such a tool could be an author~\cite{thorp2023}. Large-scale studies have since shown that the \emph{wording} of scientific text changed. Words such as ``delve'' and ``underscore'' rose sharply in biomedical abstracts~\cite{kobak2025}. Up to one in six computer-science abstracts on arXiv show signs of LLM editing~\cite{liang2024}, and the style of arXiv abstracts has shifted~\cite{geng2024}.
 
-Much less is known about the \emph{structure} of research output. If AI makes writing, coding and literature search faster, we might expect more papers, a shift of effort towards AI-related fields, and changes in how many people work on a paper. Long-run studies give a baseline for these quantities. Publication output grows at roughly 4\% a year~\cite{bornmann2015}. Teams have been getting larger for decades~\cite{wuchty2007,lariviere2015}. Science has become slowly more interdisciplinary~\cite{porter2009}. To our knowledge, earlier studies of LLMs and arXiv focus on wording; none tracks volume, field mix and team size together. This paper fills that gap by asking whether these long-run trends bent after ChatGPT.
+Much less is known about the \emph{structure} of research output. If AI makes writing, coding and literature search faster, we might expect more papers, a shift of effort towards AI-related fields, and changes in how many people work on a paper. Long-run studies give a baseline for these quantities. Publication output grows at roughly 4\% a year~\cite{bornmann2015}. Teams have been getting larger for decades~\cite{wuchty2007,lariviere2015}. To our knowledge, earlier studies of LLMs and arXiv focus on wording; none tracks volume, field mix and team size together. This paper fills that gap by asking whether these long-run trends bent after ChatGPT.
 
 arXiv is a natural place to look. It is the main preprint server for computer science, physics, mathematics and statistics, so new work appears there months before journal publication. Its full metadata is released openly and has been used as a research dataset~\cite{clement2019,kaggle_arxiv}. We ask three research questions:
 
 \begin{itemize}
 \item \textbf{RQ1 (volume):} How did the number of new arXiv papers change after ChatGPT?
-\item \textbf{RQ2 (fields):} Which fields and categories grew, and did the share of papers listed in two or more categories change?
+\item \textbf{RQ2 (fields):} Which fields and topics grew?
 \item \textbf{RQ3 (authors):} How did the number of authors per paper change?
 \end{itemize}
 
@@ -63,8 +63,8 @@ We use the arXiv Dataset released by Cornell University under CC0~\cite{kaggle_a
 \toprule
 Raw column & Example & Derived variable \\
 \midrule
-\texttt{versions} & v1: 18 Nov 2025 & month, year, window \\
-\texttt{categories} & \texttt{cs.CL cs.AI} & primary code, field (4 groups), cross-listed (2+ codes) \\
+\texttt{versions} & v1: 18 Nov 2025 & month, year, period \\
+\texttt{categories} & \texttt{cs.CL cs.AI} & primary code, field (4 groups), AI topic \\
 \texttt{authors\_}\newline\texttt{parsed} & 3 names & number of authors, team-size group \\
 \texttt{id} & 2511.14688 & duplicate check \\
 \texttt{comments},\newline\texttt{abstract} & ``withdrawn by \dots'' & withdrawn flag \\
@@ -79,7 +79,7 @@ Raw column & Example & Derived variable \\
 \end{figure}
 
 \subsection{Preparation}
-We removed 93 duplicate identifiers and 6,093 withdrawn papers. Withdrawn papers were detected by phrases such as ``withdrawn by the authors'' in the comments or abstract. We then kept papers whose first version falls between December 2016 and September 2026. October 2026 was dropped because the snapshot ends on 22 October. This leaves \textbf{1,983,132 papers}. The submission date is taken from the first version, so a revised paper is counted once. The primary category is the first code in \texttt{categories}. Its 150 codes were matched to names from the official taxonomy and grouped into computer science (CS), physics, mathematics and \emph{other fields} (statistics, EESS, economics, quantitative biology and finance). A paper is \emph{cross-listed} if it carries two or more codes.
+We removed 93 duplicate identifiers and 6,093 withdrawn papers. Withdrawn papers were detected by phrases such as ``withdrawn by the authors'' in the comments or abstract. We then kept papers whose first version falls between December 2016 and September 2026. October 2026 was dropped because the snapshot ends on 22 October. This leaves \textbf{1,983,132 papers}. The submission date is taken from the first version, so a revised paper is counted once. The primary category is the first code in \texttt{categories}. Its 150 codes were matched to names from the official taxonomy and grouped into computer science (CS), physics, mathematics and \emph{other fields} (statistics, EESS, economics, quantitative biology and finance).
 
 \subsection{Exploratory analysis}
 Two findings from the exploratory analysis shaped the method. First, submissions are seasonal (Fig.~\ref{fig:season}). January is clearly quieter than a typical month and October clearly busier. Comparisons must therefore cover the same calendar months. Second, authors per paper is extremely right-skewed: the median is 3 [IQR 2--5], the mean is 5.3 and the maximum is 3,435 (skewness 36). We therefore report medians, shares of team-size groups and a rank-based test rather than means alone. Fields also differ: the median is 2 authors in mathematics and 4 in CS and physics, so all results are reported by field.
@@ -96,13 +96,13 @@ The technique belongs to temporal analytics~\cite{hyndman2021}, the course's Fam
 \item Clean the data: remove duplicates and withdrawn papers and keep complete months.
 \item Measure each paper: its month, field, number of categories and number of authors.
 \item Aggregate the papers into monthly series per field, 118 months by four fields. Counts and shares are computed, with a 12-month moving average to show the trend.
-\item Compare windows. The main comparison is \emph{after} (Dec 2022--Nov 2025) versus \emph{before} (Dec 2019--Nov 2022), 36 months each. Because both windows cover December to November, seasonality cancels out. An \emph{earlier} baseline window (Dec 2016--Nov 2019) shows whether the trend already existed. An \emph{extension} (Dec 2025--Sep 2026) shows whether the change continues.
+\item Compare periods. The main comparison is \emph{after} (Dec 2022--Nov 2025) versus \emph{before} (Dec 2019--Nov 2022), three years (36 months) each. Because both periods cover December to November, seasonality cancels out. An \emph{earlier} baseline period (Dec 2016--Nov 2019) shows whether the trend already existed. An \emph{extension} (Dec 2025--Sep 2026) shows whether the change continues.
 \end{enumerate}
-The outputs are counts, percentages with their denominators, percentage-point (pp) changes and median [IQR]. Differences are tested with the two-sided Mann--Whitney U test~\cite{mann1947} on the 36 monthly values in each window, or on per-paper author counts. Tests on per-paper author counts use over half a million papers per window, so almost any difference is significant; we therefore interpret the \emph{size} of each change, not only the $p$-value. Fig.~\ref{fig:tech}c gives a worked example. Paper 2511.14688, submitted on 18 November 2025 with categories \texttt{cs.CL cs.AI} and three authors, becomes one row: CS, after, cross-listed, 2--3 authors. Adding up all such rows shows, for example, that the share of CS papers with ten or more authors went from about 2\% before ChatGPT to about 6\% after.
+The outputs are counts, percentages with their denominators, percentage-point (pp) changes and median [IQR]. Differences are tested with the two-sided Mann--Whitney U test~\cite{mann1947} on the 36 monthly values in each period, or on per-paper author counts. Tests on per-paper author counts use over half a million papers per period, so almost any difference is significant; we therefore interpret the \emph{size} of each change, not only the $p$-value. Fig.~\ref{fig:tech}c gives a worked example. Paper 2511.14688, submitted on 18 November 2025 with categories \texttt{cs.CL cs.AI} and three authors, becomes one row: November 2025, after, CS, 2--3 authors. In November 2025, 45\% of papers were CS. Averaging the months of each period gives a CS share of 24\% (earlier), 33\% (before) and 42\% (after): a rise of 8 points before ChatGPT and 9 after, so the old trend simply continued.
 
 \begin{figure*}[t]
 \centering\includegraphics[width=0.92\textwidth]{D1_technique_diagram.pdf}
-\caption{Technique diagram: (a) pipeline, with checks and tests dashed; (b) study windows; (c) worked example on one real paper.}
+\caption{Technique diagram: (a) pipeline, with checks and tests dashed; (b) study periods; (c) worked example on one real paper.}
 \label{fig:tech}
 \end{figure*}
 
@@ -110,7 +110,7 @@ The outputs are counts, percentages with their denominators, percentage-point (p
 \section{Results}
 %======================================================================
 \subsection{RQ1: Volume}
-Growth slowed to about 2\% a year in 2021 and 2022, then returned to 12--17\% a year in 2023--2025 (Fig.~\ref{fig:q1a}). Measured over the windows, arXiv received about 15,100 new papers a month before ChatGPT and about 20,200 after, a rise of about a third (Fig.~\ref{fig:q1b}; Mann--Whitney $p<0.001$). The three years before had risen by almost as much, so the overall pace is not new. What is new is the shape: two flat years followed by three years of fast growth. In January--September 2026, arXiv received about 30,000 papers a month.
+Growth slowed to about 2\% a year in 2021 and 2022, then returned to 12--17\% a year in 2023--2025 (Fig.~\ref{fig:q1a}). Measured over the periods, arXiv received about 15,100 new papers a month before ChatGPT and about 20,200 after, a rise of about a third (Fig.~\ref{fig:q1b}; Mann--Whitney $p<0.001$). The three years before had risen by almost as much, so the overall pace is not new. In 2026, January to September brought almost a third more papers than the same months of 2025: an early sign of faster growth.
 
 \begin{figure}[t]
 \centering\includegraphics[width=\linewidth]{Q1a_yearly_papers.png}
@@ -120,20 +120,13 @@ Growth slowed to about 2\% a year in 2021 and 2022, then returned to 12--17\% a 
 
 \begin{figure}[t]
 \centering\includegraphics[width=\linewidth]{Q1b_monthly_windows.png}
-\caption{RQ1: monthly papers with the average of each window (the last window is Dec 2025--Sep 2026).}
+\caption{RQ1: monthly papers with the average of each period (the last period is Dec 2025--Sep 2026).}
 \label{fig:q1b}
 \end{figure}
 
 \subsection{RQ2: Fields}
-Computer science grew from about a fifth of new papers in 2017 to about a third in 2022 and almost half in 2026 (Fig.~\ref{fig:q2a}). Physics and mathematics shrank in share, although they still grew in number. This shift is not new: the number of CS papers grew by about three quarters between the earlier and before windows, and by the same amount after ChatGPT. What changed is where the growth went inside CS (Fig.~\ref{fig:q2b}). The categories that gained most share are all in CS, led by computer vision (cs.CV) and computation and language (cs.CL), the home of language models. The number of cs.AI papers grew about two and a half times. Most physics categories barely grew.
+Computer science grew from about a fifth of new papers in 2017 to about a third in 2022 and almost half in 2026 (Fig.~\ref{fig:q2e}, the two CS segments together). Physics and mathematics shrank in share, although they still grew in number. This shift is not new: the number of CS papers grew by about three quarters between the earlier and before periods, and by the same amount after ChatGPT. What changed is where the growth went inside CS (Fig.~\ref{fig:q2b}). The categories that gained most share are all in CS, led by computer vision (cs.CV) and computation and language (cs.CL), the home of language models. The number of cs.AI papers grew about two and a half times. Most physics categories barely grew.
 
-Cross-listing shows a reversal (Fig.~\ref{fig:q2c}). The share of papers listed in two or more categories rose until 2020, stayed flat until 2024 and has fallen since, in every field. In 2026, about half of all papers carry a second category, compared with 56\% in 2022. The difference between the two windows is small, but the decline is steady.
-
-\begin{figure}[t]
-\centering\includegraphics[width=\linewidth]{Q2a_field_mix.png}
-\caption{RQ2: field mix by year (share of papers; 2026 is January--September).}
-\label{fig:q2a}
-\end{figure}
 
 \begin{figure}[t]
 \centering\includegraphics[width=\linewidth]{Q2b_category_change.png}
@@ -141,11 +134,20 @@ Cross-listing shows a reversal (Fig.~\ref{fig:q2c}). The share of papers listed 
 \label{fig:q2b}
 \end{figure}
 
+If we separate the six AI categories (cs.LG, cs.CV, cs.CL, cs.AI, cs.RO and cs.NE) from the rest of CS, AI topics grew from about a tenth of arXiv in 2017 to about a quarter in 2022 and a third in 2026 (Fig.~\ref{fig:q2e}); the rest of CS barely changed its share. This rise, too, began before ChatGPT. What is clearly new is the language of these papers (Fig.~\ref{fig:q2d}). Before ChatGPT, about 1\% of CS papers mentioned large language models in the title or abstract; by 2025 it was about one in four. In physics and mathematics such mentions remain under 1\%.
+
 \begin{figure}[t]
-\centering\includegraphics[width=\linewidth]{Q2c_crosslisting.png}
-\caption{RQ2: share of cross-listed papers by year and field (2026 is January--September).}
-\label{fig:q2c}
+\centering\includegraphics[width=\linewidth]{Q2e_ai_topics_mix.png}
+\caption{RQ2: field mix with the six AI categories shown apart (2026 is January--September).}
+\label{fig:q2e}
 \end{figure}
+
+\begin{figure}[t]
+\centering\includegraphics[width=\linewidth]{Q2d_llm_mentions.png}
+\caption{RQ2: share of papers whose title or abstract mentions large language models, by field.}
+\label{fig:q2d}
+\end{figure}
+
 
 \subsection{RQ3: Authors}
 Teams have been getting larger for years (Fig.~\ref{fig:q3a}). Since 2023, papers with four to nine authors have been the most common group, and the median paper had four authors after ChatGPT instead of three before (Mann--Whitney $p<0.001$). The clearest acceleration is in large computer-science teams (Fig.~\ref{fig:q3b}, right): papers with ten or more authors grew from about 3\% of CS papers in 2022 to about 8\% in 2026. In physics, where large collaborations have long been common, this share hardly changed.
@@ -165,11 +167,11 @@ Single-author papers moved the other way (Fig.~\ref{fig:q3b}, left). Their share
 \end{figure*}
 
 \subsection{Synthesis}
-Fig.~\ref{fig:s1} places six indicators side by side and labels each by how it behaved after November 2022. Volume and large CS teams \emph{accelerated}. The CS share \emph{continued} its earlier trend. Cross-listing, single authorship and mid-size teams (4--9 authors, after a peak in 2025) \emph{reversed} in 2026.
+Fig.~\ref{fig:s1} places the six answers side by side and labels each by how it behaved after November 2022. Large CS teams \emph{accelerated}, and the number of papers grew \emph{faster in 2026}. The CS share and the AI share \emph{continued} their earlier trends. Mentions of large language models are \emph{new}: almost none before ChatGPT. Single authorship \emph{reversed} in 2026.
 
 \begin{figure*}[t]
 \centering\includegraphics[width=0.9\textwidth]{S1_six_indicators.png}
-\caption{Synthesis: six indicators by year; the dark segment is the period after ChatGPT (2026 is January--September).}
+\caption{Synthesis: the six answers by year; the dark segment is the period after ChatGPT (2026 is January--September).}
 \label{fig:s1}
 \end{figure*}
 
@@ -180,19 +182,17 @@ Fig.~\ref{fig:s1} places six indicators side by side and labels each by how it b
 
 \textbf{Authorship splits in two directions.} Large teams are standard in physics and have been growing everywhere~\cite{wuchty2007,lariviere2015}. A possible reason for their rapid spread in CS is the scale of modern AI projects, but this paper does not test it. The 2026 rise of single-author papers in every field breaks a decline that ran from 2017 to 2024. One plausible reading is that AI tools let one person draft, code and analyse work that previously needed co-authors. The data cannot test this explanation.
 
-\textbf{Fewer papers list a second category.} We call a paper cross-listed if it has two or more category codes; this is not the same as interdisciplinary. The decline in cross-listed papers runs against the long-run rise in interdisciplinarity~\cite{porter2009}. Cross-listing is a self-reported label, not a direct measure of interdisciplinary content. The decline may reflect narrower, more specialised papers, or changes in how authors and moderators assign categories.
-
 \textbf{Limitations.} First, the design is descriptive. Other events in the same period also matter: post-pandemic recovery, the growth of AI research funding, and moderation policies. There is no untreated comparison group, so no causal claim is made. Second, arXiv covers quantitative fields only. In 2024 it held about 7\% as many papers as the world total of science and engineering articles~\cite{nsb2026}, and it grew faster than that total. The findings describe arXiv, not science as a whole. Third, 2026 covers only January--September, so the 2026 reversals need confirmation with a full year. Finally, submission counts measure output, not quality.
 
 %======================================================================
 \section{Conclusion}
 %======================================================================
-Using about two million arXiv papers and simple monthly series, we found three things. (RQ1) arXiv kept growing; after two flat years fast growth returned, although the overall pace is similar to before. (RQ2) Computer science kept its earlier rise, AI and language topics grew fastest, and fewer papers list a second category. (RQ3) Large CS teams became much more common, yet single-author papers rose again in 2026. Comparing equal windows against earlier trends separates changes that are new from those already under way. The 2026 signals are worth following as the full-year data arrive.
+Using about two million arXiv papers and simple monthly series, we found three things. (RQ1) arXiv kept growing; after two flat years growth returned to its old pace, then jumped by almost a third in 2026. (RQ2) Computer science kept its earlier rise, AI and language topics grew fastest, and one in four CS papers now mentions large language models. (RQ3) Large CS teams became much more common, yet single-author papers rose again in 2026. Comparing equal periods against earlier trends separates changes that are new from those already under way. The 2026 signals are worth following as the full-year data arrive.
 
 \section*{Data, code and use of AI}
 Data: arXiv Dataset (CC0), Hugging Face mirror \texttt{librarian-bots/arxiv-metadata-snapshot}, revision \texttt{c428226b}. Code: \url{https://github.com/thunopro/final_visualisation}. Running \texttt{src/00\_download\_data.py} then \texttt{src/run\_all.py} rebuilds every table and figure. Generative AI (Claude) was used to help write code and draft text. The author checked all analyses, numbers, figures and references and takes responsibility for them.
 
-\begin{thebibliography}{99}\footnotesize
+\begin{thebibliography}{99}\footnotesize\setlength{\itemsep}{0pt}
 \bibitem{openai2022} OpenAI, ``Introducing ChatGPT,'' Nov. 30, 2022. [Online]. Available: \url{https://openai.com/index/chatgpt/}
 \bibitem{thorp2023} H. H. Thorp, ``ChatGPT is fun, but not an author,'' \emph{Science}, vol. 379, no. 6630, p. 313, 2023.
 \bibitem{kobak2025} D. Kobak, R. González-Márquez, E.-Á. Horvát, and J. Lause, ``Delving into LLM-assisted writing in biomedical publications through excess vocabulary,'' \emph{Science Advances}, vol. 11, no. 27, eadt3813, 2025.
@@ -201,7 +201,6 @@ Data: arXiv Dataset (CC0), Hugging Face mirror \texttt{librarian-bots/arxiv-meta
 \bibitem{bornmann2015} L. Bornmann and R. Mutz, ``Growth rates of modern science: A bibliometric analysis based on the number of publications and cited references,'' \emph{J. Assoc. Inf. Sci. Technol.}, vol. 66, no. 11, pp. 2215--2222, 2015.
 \bibitem{wuchty2007} S. Wuchty, B. F. Jones, and B. Uzzi, ``The increasing dominance of teams in production of knowledge,'' \emph{Science}, vol. 316, no. 5827, pp. 1036--1039, 2007.
 \bibitem{lariviere2015} V. Larivière, Y. Gingras, C. R. Sugimoto, and A. Tsou, ``Team size matters: Collaboration and scientific impact since 1900,'' \emph{J. Assoc. Inf. Sci. Technol.}, vol. 66, no. 7, pp. 1323--1332, 2015.
-\bibitem{porter2009} A. L. Porter and I. Rafols, ``Is science becoming more interdisciplinary? Measuring and mapping six research fields over time,'' \emph{Scientometrics}, vol. 81, no. 3, pp. 719--745, 2009.
 \bibitem{clement2019} C. B. Clement, M. Bierbaum, K. P. O'Keeffe, and A. A. Alemi, ``On the use of arXiv as a dataset,'' arXiv:1905.00075, 2019.
 \bibitem{kaggle_arxiv} Cornell University, ``arXiv Dataset,'' Kaggle. [Online]. Available: \url{https://www.kaggle.com/datasets/Cornell-University/arxiv}
 \bibitem{arxivstats} arXiv, ``Monthly submissions statistics.'' [Online]. Available: \url{https://arxiv.org/stats/monthly_submissions} (accessed Dec. 7, 2026).
