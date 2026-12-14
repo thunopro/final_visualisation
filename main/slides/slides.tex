@@ -131,8 +131,7 @@ doi         & 10.63744/UWoDSxRk90Vn & authors\_parsed & [[Gladstone, Clovis], \d
 \node[align=center] (b) at (9.1,0) {{\fontsize{30}{32}\selectfont\bfseries\color{cblue}2.0 million}\\[4pt]{\large\bfseries Dec 2016 -- Sep 2026}};
 \draw[-{Stealth[length=8pt]},line width=1.6pt,slate] ([xshift=0.3cm]a.east) -- ([xshift=-0.3cm]b.west)
   node[midway,above=3pt,align=center,font=\small,text=ink] {remove copies and\\ withdrawn papers};
-\end{tikzpicture}\\[1.2cm]
-{\large Checked against arXiv's own statistics: every year matches within 0.3\%.}
+\end{tikzpicture}
 \end{frame}
 
 
@@ -169,15 +168,15 @@ doi         & 10.63744/UWoDSxRk90Vn & authors\_parsed & [[Gladstone, Clovis], \d
 \end{frame}
 
 \begin{frame}{Four lessons from the data shape our method}
-\vspace{0.05cm}
-{\small\renewcommand{\arraystretch}{1.2}
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{6.2cm}@{\hspace{0.8cm}}>{\raggedright\arraybackslash}p{6.4cm}@{}}
-{\color{slate}In the data} & {\color{slate}So in the analysis}\\
+\vspace{0.5cm}
+{\large\renewcommand{\arraystretch}{1.7}
+\begin{tabular}{@{}p{6.4cm}@{\hspace{0.6cm}}p{6.2cm}@{}}
+{\color{slate}In the data} & {\color{slate}So we \dots}\\
 \midrule
-January has 15\% fewer papers than an average month, and October 14\% more. & we only compare the same months of the year.\\
-arXiv was already growing fast before ChatGPT. & we also look at an earlier period, to see whether growth after ChatGPT is faster than before.\\
-Every field has more papers each year. & we look at each field's \textbf{share} of all papers, not its number of papers.\\
-Most papers have 2 to 9 authors, but a few have more than 3,000. & we group papers by team size (1, 2--3, 4--9, 10+ authors) instead of using the average.\\
+January is quiet, October is busy. & compare the same months.\\
+arXiv grew before ChatGPT too. & compare with an earlier period.\\
+Every field keeps growing. & compare shares, not counts.\\
+Team sizes vary a lot. & group papers by team size.\\
 \bottomrule
 \end{tabular}}
 \end{frame}

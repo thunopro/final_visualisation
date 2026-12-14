@@ -109,7 +109,6 @@ Team size & Share\\
 """ + "\n".join(rf"{k} & {pct(bins[k])}\\" for k in ["1 author", "2--3 authors", "4--9 authors", "10+ authors"]) + rf"""
 \midrule
 Median team & {e.n_authors.median():.0f} authors\\
-Largest team & {e.n_authors.max():,} authors\\
 \bottomrule
 \end{{tabular}}""")
 
